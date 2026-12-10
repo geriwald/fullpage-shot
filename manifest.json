@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Full Page Shot",
+  "version": "1.1.0",
+  "description": "Saves a full-page screenshot of the current tab: toolbar button, context menu or Alt+Shift+S.",
+  "permissions": [
+    "debugger",
+    "downloads",
+    "contextMenus",
+    "activeTab"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Full page screenshot",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "commands": {
+    "capture": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Full page screenshot"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
