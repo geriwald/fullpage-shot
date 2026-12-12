@@ -6,11 +6,14 @@ Capture the whole page, not just what fits on screen, in one click. Works on app
 
 ## Description
 
-Full Page Shot saves a screenshot of the entire page of the current tab as a PNG, straight to your downloads folder.
+Full Page Shot saves a screenshot of the entire page of the current tab as a PNG, straight to your downloads folder. It takes about a second, even on very long pages.
+
+Why it is fast: most full-page tools scroll through the page, take one screenshot per screen and stitch them together, so you watch the page jump around for several seconds. Full Page Shot asks Chrome to render the whole page at once and captures it in a single shot. No scrolling, no stitching, no flicker.
 
 - One click on the toolbar button, the right-click menu, or Alt+Shift+S.
 - Captures the full height of the page, not only the visible part.
 - Handles web apps that scroll inside an inner panel (settings pages, dashboards, chat apps), where most screenshot tools stop at the bottom of the screen.
+- Saves directly, without opening an editor or a new tab.
 - No account, no upload, no tracking: everything stays on your computer.
 
 Files are named after the page title and the time of the capture.
