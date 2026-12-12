@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Full Page Shot",
   "version": "1.3.0",
-  "description": "Saves a full-page screenshot of the current tab: toolbar button, context menu or Alt+Shift+S.",
+  "description": "Full-page screenshots in a single shot: no scrolling, no stitching. Also captures web apps that scroll inside a panel.",
   "permissions": [
     "debugger",
     "downloads",

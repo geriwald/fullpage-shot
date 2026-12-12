@@ -1,8 +1,8 @@
 # Chrome Web Store listing
 
-## Summary (132 chars max)
+## Summary (132 chars max, comes from the manifest description)
 
-Capture the whole page, not just what fits on screen, in one click. Works on apps that scroll inside a panel, like claude.ai.
+Full-page screenshots in a single shot: no scrolling, no stitching. Also captures web apps that scroll inside a panel.
 
 ## Description
 
@@ -36,3 +36,8 @@ Save a full-height screenshot of the current tab to the downloads folder.
 ## Data usage
 
 No user data is collected or transmitted.
+
+## Additional fields
+
+- Website: https://github.com/geriwald/fullpage-shot
+- Support URL: https://github.com/geriwald/fullpage-shot/issues
