@@ -105,5 +105,12 @@ function fail(tabId, e) {
   console.error("Full Page Shot:", e);
   chrome.action.setBadgeBackgroundColor({ color: "#c9301f", tabId });
   chrome.action.setBadgeText({ text: "ERR", tabId });
-  setTimeout(() => chrome.action.setBadgeText({ text: "", tabId }), 4000);
+  const message = String(e?.message || e);
+  const protectedPage = /extensions gallery|chrome:\/\/|Cannot access|Cannot attach/i.test(message);
+  const reason = protectedPage ? "Chrome does not let extensions capture this page." : message;
+  chrome.action.setTitle({ title: `Full Page Shot failed: ${reason}`, tabId });
+  setTimeout(() => {
+    chrome.action.setBadgeText({ text: "", tabId });
+    chrome.action.setTitle({ title: "Full page screenshot", tabId });
+  }, 15000);
 }
