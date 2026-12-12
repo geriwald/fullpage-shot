@@ -109,6 +109,12 @@ function fail(tabId, e) {
   const protectedPage = /extensions gallery|chrome:\/\/|Cannot access|Cannot attach/i.test(message);
   const reason = protectedPage ? "Chrome does not let extensions capture this page." : message;
   chrome.action.setTitle({ title: `Full Page Shot failed: ${reason}`, tabId });
+  chrome.notifications.create({
+    type: "basic",
+    iconUrl: "icons/icon-128.png",
+    title: "Full Page Shot failed",
+    message: reason,
+  });
   setTimeout(() => {
     chrome.action.setBadgeText({ text: "", tabId });
     chrome.action.setTitle({ title: "Full page screenshot", tabId });
