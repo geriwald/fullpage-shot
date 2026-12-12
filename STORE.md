@@ -28,7 +28,6 @@ Save a full-height screenshot of the current tab to the downloads folder.
 - debugger: Chrome only exposes full-height page rendering through the DevTools protocol. The extension attaches to the current tab when the user triggers a capture, temporarily resizes the rendering viewport to the page's full height, captures it, restores it and detaches.
 - downloads: saves the PNG file to the user's downloads folder.
 - contextMenus: adds a "Full page screenshot" entry to the page's right-click menu.
-- notifications: tells the user why a capture failed, for example on pages where Chrome forbids extensions (Chrome Web Store, chrome:// pages).
 - activeTab: limits the capture to the tab the user is looking at when they trigger it.
 
 ## Data usage

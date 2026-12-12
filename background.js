@@ -65,7 +65,7 @@ async function capture(tab) {
   try {
     await chrome.debugger.attach(target, "1.3");
   } catch (e) {
-    return fail(tab.id, e);
+    return fail(tab, e);
   }
   try {
     const first = await measure(target);
@@ -94,29 +94,38 @@ async function capture(tab) {
       saveAs: false,
     });
   } catch (e) {
-    fail(tab.id, e);
+    fail(tab, e);
   } finally {
     await chrome.debugger.sendCommand(target, "Emulation.clearDeviceMetricsOverride").catch(() => {});
     chrome.debugger.detach(target).catch(() => {});
   }
 }
 
-function fail(tabId, e) {
+function fail(tab, e) {
   console.error("Full Page Shot:", e);
-  chrome.action.setBadgeBackgroundColor({ color: "#c9301f", tabId });
-  chrome.action.setBadgeText({ text: "ERR", tabId });
   const message = String(e?.message || e);
   const protectedPage = /extensions gallery|chrome:\/\/|Cannot access|Cannot attach/i.test(message);
-  const reason = protectedPage ? "Chrome does not let extensions capture this page." : message;
-  chrome.action.setTitle({ title: `Full Page Shot failed: ${reason}`, tabId });
-  chrome.notifications.create({
-    type: "basic",
-    iconUrl: "icons/icon-128.png",
-    title: "Full Page Shot failed",
-    message: reason,
-  });
-  setTimeout(() => {
-    chrome.action.setBadgeText({ text: "", tabId });
-    chrome.action.setTitle({ title: "Full page screenshot", tabId });
-  }, 15000);
+  showBubble(tab, protectedPage ? "Sorry, Chrome blocks extensions on this page." : message);
+}
+
+// Shows the error in the action popup, anchored under the toolbar icon. The popup
+// is only set for this opening, so the next click captures again. If Chrome refuses
+// to open it, falls back to an ERR badge with the reason in the tooltip.
+async function showBubble(tab, reason) {
+  const tabId = tab.id;
+  await chrome.action.setPopup({ tabId, popup: `error.html?m=${encodeURIComponent(reason)}` });
+  try {
+    await chrome.action.openPopup({ windowId: tab.windowId });
+  } catch (e) {
+    console.error("Full Page Shot: cannot open the error bubble:", e);
+    chrome.action.setBadgeBackgroundColor({ color: "#c9301f", tabId });
+    chrome.action.setBadgeText({ text: "ERR", tabId });
+    chrome.action.setTitle({ title: `Full Page Shot failed: ${reason}`, tabId });
+    setTimeout(() => {
+      chrome.action.setBadgeText({ text: "", tabId });
+      chrome.action.setTitle({ title: "Full page screenshot", tabId });
+    }, 15000);
+  } finally {
+    await chrome.action.setPopup({ tabId, popup: "" });
+  }
 }
